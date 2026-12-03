@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aperçu sans caméra — carte 2027</title>
+  <script src="https://aframe.io/releases/1.7.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-extras@7.6.0/dist/aframe-extras.min.js"></script>
+  <script src="./composants.js"></script>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; font-family: system-ui, sans-serif; }
+    .barre { position: fixed; z-index: 10; left: 50%; bottom: 16px; transform: translateX(-50%); display: flex; gap: 8px; }
+    .barre button { font: inherit; padding: 8px 14px; border: 0; border-radius: 6px; background: #173F4B; color: #FAF8F2; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <!-- Teste l'animation sur ordinateur, sans caméra ni carte imprimée :
+       la carte est simulée par son image, le modèle est posé dessus comme en AR. -->
+  <div class="barre">
+    <button id="rejouer">Rejouer l'animation</button>
+    <button id="papier">Masquer / afficher la carte</button>
+  </div>
+  <a-scene background="color: #3a3a3a" renderer="colorManagement: true" vr-mode-ui="enabled: false">
+    <a-assets>
+      <a-asset-item id="carte" response-type="arraybuffer" src="./carte.glb"></a-asset-item>
+      <img id="image-carte" src="./carte-2027_cible.png">
+    </a-assets>
+
+    <a-entity id="support" position="0 0 -0.75">
+      <a-plane id="plan-papier" src="#image-carte" width="1" height="0.48837" material="shader: flat"></a-plane>
+      <a-gltf-model
+        src="#carte"
+        rotation="90 0 0"
+        animation-mixer="loop: once; clampWhenFinished: true"
+        rejouer-a-la-detection
+        materiaux-plats>
+      </a-gltf-model>
+    </a-entity>
+
+    <a-camera position="0 0 0" wasd-controls-enabled="false"></a-camera>
+  </a-scene>
+  <script>
+    document.getElementById('papier').addEventListener('click', function () {
+      const plan = document.getElementById('plan-papier');
+      plan.setAttribute('visible', !plan.getAttribute('visible'));
+    });
+  </script>
+</body>
+</html>

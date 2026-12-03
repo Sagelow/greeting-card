@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meilleurs vœux 2027 — carte en réalité augmentée</title>
+  <!-- A-Frame (3D), MindAR (reconnaissance de la carte), aframe-extras (lecture des animations du .glb) -->
+  <script src="https://aframe.io/releases/1.7.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-extras@7.6.0/dist/aframe-extras.min.js"></script>
+  <script src="./composants.js"></script>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
+  </style>
+</head>
+<body>
+  <!-- cible.mind = l'image de la carte compilée avec le compilateur MindAR -->
+  <a-scene
+    mindar-image="imageTargetSrc: ./cible.mind; maxTrack: 1; filterMinCF: 0.001; filterBeta: 30; missTolerance: 30;"
+    renderer="colorManagement: true"
+    device-orientation-permission-ui="enabled: false"
+    vr-mode-ui="enabled: false">
+
+    <a-assets>
+      <a-asset-item id="carte" response-type="arraybuffer" src="./carte.glb"></a-asset-item>
+    </a-assets>
+
+    <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+
+    <!-- Tout ce qui est dans cette entité est collé sur la carte.
+         La carte fait 1 unité de large : la scène Blender est à la même échelle,
+         donc position 0 0 0 / échelle 1 = superposé exactement sur l'impression. -->
+    <a-entity mindar-image-target="targetIndex: 0">
+      <a-gltf-model
+        src="#carte"
+        position="0 0 0"
+        rotation="90 0 0"
+        scale="1 1 1"
+        animation-mixer="loop: once; clampWhenFinished: true"
+        rejouer-a-la-detection
+        materiaux-plats>
+      </a-gltf-model>
+      <!-- Pour une animation en boucle : animation-mixer="loop: repeat" -->
+    </a-entity>
+  </a-scene>
+</body>
+</html>
